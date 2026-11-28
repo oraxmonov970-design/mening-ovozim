@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex">
+<title>Admin panel — Mening ovozim</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="36" height="36"><span>ADMIN <b>PANEL</b></span></a>
+  <button id="themeBtn" class="icon-btn" type="button" aria-label="Qorong'i rejim">🌓</button>
+</header>
+<div id="offline" class="banner bad" hidden>📡 Internet uzildi.</div>
+<div id="setup" class="banner warn" hidden></div>
+<main>
+  <form id="login" class="card">
+    <h1>Kirish</h1>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Parol<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn gold">Kirish</button>
+  </form>
+
+  <div id="panel" hidden>
+    <div class="tabs">
+      <button type="button" data-t="list" class="active">Takliflar</button>
+      <button type="button" data-t="stats">Tahlil</button>
+      <button type="button" data-t="codes">Ovoz kodlari</button>
+      <button type="button" data-t="qr">QR kod</button>
+    </div>
+
+    <section id="tab-list">
+      <div id="counters" class="grid"></div>
+      <input id="search" type="search" placeholder="🔍 ID, sarlavha yoki matn">
+      <select id="fStatus"></select>
+      <select id="fGrade"></select>
+      <select id="fCat"></select>
+      <div class="two">
+        <button type="button" class="btn" id="excel">📊 Excel</button>
+        <button type="button" class="btn" id="pdf">📄 PDF</button>
+      </div>
+      <button type="button" class="btn" id="refresh">🔄 Yangilash</button>
+      <div id="items"></div>
+    </section>
+
+    <section id="tab-stats" hidden></section>
+
+    <section id="tab-codes" hidden>
+      <form id="codeForm" class="card">
+        <h3>Yangi ovoz kodlari</h3>
+        <label>Sinf<select name="grade"></select></label>
+        <label>Soni (1–200)<input name="count" type="number" min="1" max="200" value="30" required></label>
+        <button class="btn gold">Yaratish</button>
+        <p class="muted">Har bir o‘quvchiga bitta kod bering. Kim qaysi kodni olganini yozib bormang: shunda ovoz maxfiy qoladi.</p>
+      </form>
+      <select id="codeGrade"></select>
+      <button type="button" class="btn" id="printCodes">🖨 Kodlarni chop etish / PDF</button>
+      <div id="codes"></div>
+    </section>
+
+    <section id="tab-qr" hidden>
+      <div class="card center">
+        <h3>Platforma QR kodi</h3>
+        <div id="qr"></div>
+        <p id="qrUrl" class="muted"></p>
+        <button type="button" class="btn gold" id="qrSave">PNG yuklab olish</button>
+      </div>
+    </section>
+    <button type="button" class="btn" id="logout">Chiqish</button>
+  </div>
+</main>
+<div id="report" class="report"></div>
+<dialog id="editor"></dialog>
+<div id="loader" class="loader" hidden><i></i></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
